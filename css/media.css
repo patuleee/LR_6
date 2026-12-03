@@ -72,18 +72,11 @@
 
 
     .song{
-        margin-left: 15%;
-        width:620px;
-    }
-    .nameOfSong, .timeOfSong, .playPause{
-        font-size: 20px;
-    }
-    .nameOfSong{
-        width:500px;
-    }
-    .seekbar {
-        width:500px;
-    }
+    margin-left: 15%;
+}
+.nameOfSong, .timeOfSong, .playPause{
+    font-size: 20px;
+}
     
 
 
@@ -103,16 +96,6 @@
 
 }
 @media(width<750px) {
-    .song{
-        /* margin-left: 70px; */
-        width:520px;
-    }
-    .nameOfSong{
-        width:400px;
-    }
-    .seekbar {
-        width:400px;
-    }
 
 
     #navWrapper {
@@ -155,17 +138,8 @@
         display:none;
     }
     .song{
-        display: flex;
-        align-items: center;
-        margin-left: 10%;
-        width:300px;
-    }
-    .nameOfSong{
-        width:200px;
-    }
-    .seekbar {
-        width:200px;
-    }
+    margin-left: 10%;
+}
 
 
 
@@ -196,39 +170,145 @@
     z-index: 10; /* поднимаем слайдер выше невидимых границ шапки, чтобы клики проходили по кнопкам */
 }
 
-@media(width<750px) {
+@media(width<900px) {
+
     .headheadingWrapper {
-        margin-bottom:  100px !important; /* нихуя ниче не работает */
+        margin-bottom:  30px !important; /* нихуя ниче не работает */
+    }
+
+    
+
+
+    /* Боковая навигация и правый отступ */
+    #navWrapper {
+        width: 20px;
+    }
+    #sideMarginRight {
+        display: none;
+    }
+
+    /* Шапка и основной контент (убираем наезд текста и полосу справа) */
+      header h1 {
+        padding: 15px 10px 15px 40px !important; /* уменьшаем отступы и сдвигаем чуть правее, чтобы не задевать левую навигацию */
+        margin: 0 !important;
+    }
+
+    header h1 span {
+        font-size: 24px !important; /* уменьшаем сам заголовок (раньше мы обращались к .heading, а у вас h1!) */
+    }
+
+    main {
+        margin-top: 230px !important;
+        width: calc(100% - 75px) !important;  /* 55 слева + 20 справа */
+        margin-left: 55px !important;
+        margin-right: 20px !important;
+        box-sizing: border-box;
+        overflow-x: hidden;
     }
 
 
-    .headheadingWrapper {
-        margin-bottom:  1000px !important; /* нихуя ниче не работает */
+
+
+        #alboms #imgSliderWrapper {
+        width: 300px !important;
+        height: 260px !important;      /* делаем серую подложку чуть выше, чтобы увеличенная обложка влезла с запасом */
+        padding: 0 !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: relative;
+        z-index: 10;
     }
 
+    #alboms #imgSlider {
+        width: 240px !important;       /* расширяем окно просмотра на 40px, чтобы при увеличении не обрезалась двойная рамка */
+        height: 240px !important;
+        padding: 0 20px !important;    /* центрируем 200px картинку внутри 240px окна */
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        overflow: hidden;
+    }
+
+    #alboms .imgSliderAlbom {
+        flex: 0 0 200px !important;
+        width: 200px !important;
+        height: 200px !important;
+        margin: 0 40px 0 0 !important; /* добавляем отступ 40px между слайдами, чтобы соседний не торчал при расширении окна */
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        transition: transform 0.3s ease;
+    }
+    #alboms .imgSliderAlbom img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+        display: block;
+        box-sizing: border-box;
+    }
+
+
+
+
+
+
+
+        /* Плеер на всю ширину контента */
+    .song {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box;
+    }
+    .nameOfSong {
+        width: auto !important;
+        flex: 1;
+        min-width: 0;
+        font-size: 18px;
+    }
+    .timeOfSong,
+    .playPause {
+        font-size: 18px;
+    }
+    .seekbar {
+        width: 100% !important;
+    }
+
+    /* Видео в 1 столбец по центру */
     .clips {
         flex-direction: column;
-        flex-wrap: nowrap;      /* отменяем wrap из <1200px, чтобы элементы не уезжали в сторону */
+        flex-wrap: nowrap;
         align-items: center;
         gap: 15px;
     }
-
     .clip,
     .clip:not(:last-child) {
-        width: 240px;
-        height: auto;
-        margin: 0 auto !important; /* принудительно сбрасываем правый отступ у первых двух карточек */
+        width: 220px !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        overflow: hidden;
+        box-sizing: border-box;
     }
+    .clip img,
     .clip video,
-    .clip iframe,
-    .clip img {
-        width: 100%;            /* чтобы само видео или картинка внутри не вылезали за рамку */
-        height: auto;
+    .clip iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+    }
+    .AnameOfClip {
+        font-size: 16px;
+        padding: 5px;
         display: block;
     }
 
-    .AnameOfClip {
-        font-size: 16px;        /* немного уменьшаем подпись под видео для телефона */
+    /* Футер */
+    footer .wrapper a {
+        font-size: 15px;
     }
 }
 
