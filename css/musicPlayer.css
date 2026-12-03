@@ -1,22 +1,40 @@
 .song {
     background-color: rgba(240, 248, 255, 0.5);
-    width:880px;
+    width: 880px;
+    min-height: 40px; /* минимальная высота, чтобы плашка не прыгала */
     margin-left: 13%;
-    /* display: flex;
-    justify-content: center; */
-    
+    padding: 8px 15px;
+    box-sizing: border-box;
+
+    /* Включаем flex и разрешаем перенос полоски seekbar на новую строку */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
-.song:not(:last-child){
+.song:not(:last-child) {
     margin-bottom: 10px;
 }
-.audio {
-    display:none;
+
+.nameOfSong {
+    flex: 1; /* автоматически занимает всю ширину между кнопкой и временем */
+    white-space: nowrap; /* запрещаем тексту переноситься на вторую строку */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    margin-right: 15px;
 }
+
+.timeOfSong {
+    white-space: nowrap;
+}
+
 .seekbar {
     display: none;
-    width:745px;
+    width: 100%; /* когда JS включит display: block, полоска встанет ровно во всю ширину снизу */
+    margin-top: 8px;
 }
+
 .nameOfSong, .timeOfSong, .playPause{
     font-size: 25px;
     font-family: 'Grenze Gotisch', serif;
