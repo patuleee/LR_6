@@ -1,16 +1,14 @@
 .song {
     background-color: rgba(240, 248, 255, 0.5);
     width: 880px;
-    min-height: 40px; /* минимальная высота, чтобы плашка не прыгала */
+    height: 48px;          /* жестко обрезаем лишнюю пустоту снизу! */
     margin-left: 13%;
-    padding: 8px 15px;
-    box-sizing: border-box;
-
-    /* Включаем flex и разрешаем перенос полоски seekbar на новую строку */
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    padding: 0 15px;
+    box-sizing: border-box;
 }
+
 
 .song:not(:last-child) {
     margin-bottom: 10px;
