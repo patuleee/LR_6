@@ -274,7 +274,10 @@
         font-size: 18px;
     }
     .seekbar {
-        width: 100% !important;
+        width: auto !important;
+        flex: 1;
+        min-width: 0;
+        margin: 0 10px 0 0;
     }
 
     /* Видео в 1 столбец по центру */
