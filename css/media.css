@@ -191,10 +191,16 @@
 
 
 
-
+#alboms #imgSliderWrapper {
+    position: relative;
+    z-index: 10; /* поднимаем слайдер выше невидимых границ шапки, чтобы клики проходили по кнопкам */
+}
 
 @media(width<750px) {
-    /* ... остальной ваш код ... */
+
+    .headheadingWrapper {
+        margin-bottom:  1000px !important; /* нихуя ниче не работает */
+    }
 
     .clips {
         flex-direction: column;
@@ -209,7 +215,7 @@
         height: auto;
         margin: 0 auto !important; /* принудительно сбрасываем правый отступ у первых двух карточек */
     }
-        .clip video,
+    .clip video,
     .clip iframe,
     .clip img {
         width: 100%;            /* чтобы само видео или картинка внутри не вылезали за рамку */
@@ -221,3 +227,6 @@
         font-size: 16px;        /* немного уменьшаем подпись под видео для телефона */
     }
 }
+
+
+
