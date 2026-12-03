@@ -197,6 +197,10 @@
 }
 
 @media(width<750px) {
+    .headheadingWrapper {
+        margin-bottom:  100px !important; /* нихуя ниче не работает */
+    }
+
 
     .headheadingWrapper {
         margin-bottom:  1000px !important; /* нихуя ниче не работает */
